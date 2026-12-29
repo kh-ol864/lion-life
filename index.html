@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>لعبة</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#1c110c">
+<link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1c110c;color:#ffd9a0;font:700 20px system-ui,sans-serif;text-align:center}</style></head>
+<body><p id="m">لحظة، تفتح اللعبة</p><script>
+(async()=>{const m=t=>document.getElementById('m').textContent=t;let k=location.hash.slice(1);
+try{k?localStorage.setItem('k',k):k=localStorage.getItem('k')||''}catch(e){}
+if(!k)return m('هذي اللعبة خاصة. افتحها من الرابط الكامل.');
+let d;try{const r=await fetch('data.bin',{cache:'no-cache'});if(!r.ok)throw 0;d=new Uint8Array(await r.arrayBuffer())}catch(e){return m('ما قدرنا نحمّل اللعبة. تأكد من النت وافتحها مرة ثانية.')}
+let h;try{const b=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),y=await crypto.subtle.importKey('raw',b,'AES-GCM',false,['decrypt']);h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},y,d.slice(12)))}
+catch(e){try{localStorage.removeItem('k')}catch(_){}return m('الرابط ناقص أو غلط. انسخه كامل وجرب مرة ثانية.')}
+if(!location.hash)history.replaceState(null,'','#'+k);document.open();document.write(h);document.close()})()
+</script></body></html>
